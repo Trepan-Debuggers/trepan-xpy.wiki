@@ -4,39 +4,51 @@ Look at https://pypi.org/project/trepanxpy/ and check over documentation.
 
 # Get the latest sources:
 
-    $ git pull
+```console
+$ git pull
+```
 
 # Change version in trepanxpy/version.py:
 
-    $ emacs trepanxpy/version.py
-    $ source trepanxpy/version.py
-    $ echo $__version__
-    $ git commit -m"Get ready for release $__version__" .
+```console
+$ emacs trepanxpy/version.py
+$ source trepanxpy/version.py
+$ echo $__version__
+$ git commit -m"Get ready for release $__version__" .
+```
 
 # Update ChangeLog:
 
-    $ make ChangeLog
-    $ codespell ChangeLog
+```console
+$ make ChangeLog
+$ codespell ChangeLog
+```
 
 #  Update NEWS.md from ChangeLog:
 
-    $ emacs NEWS.md
-    $ make check
-    $ git commit --amend .
-    $ git push origin HEAD # get CI testing going early
-    $ ./admin-tools/check-newest-versions.sh
+```console
+$ emacs NEWS.md
+$ make check
+$ git commit --amend .
+$ git push origin HEAD # get CI testing going early
+$ ./admin-tools/check-newest-versions.sh
+```
 
 # Make sure pyenv is running and check versions
 
-    $ admin-tools/check-newest-versions.sh
+```console
+$ admin-tools/check-newest-versions.sh
+```
 
 # Python 3.6 to 3.10
 
-    $ ./admin-tools/merge-for-3.6.sh
-    $ git commit && git commit .
-    $ make check
-    $ ./admin-tools/check-3.6-3.10-versions.sh
-    $ git push origin HEAD
+```console
+$ ./admin-tools/merge-for-3.6.sh
+$ git commit && git commit .
+$ make check
+$ ./admin-tools/check-3.6-3.10-versions.sh
+$ git push origin HEAD
+```
 
 # Python 3.3 to 3.5
 
