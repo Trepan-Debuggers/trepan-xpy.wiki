@@ -6,10 +6,10 @@ Look at https://pypi.org/project/trepanxpy/ and check over documentation.
 
     $ git pull
 
-# Change version in trepan/version.py:
+# Change version in trepanxpy/version.py:
 
-    $ emacs trepan/version.py
-    $ source trepan/version.py
+    $ emacs trepanxpy/version.py
+    $ source trepanxpy/version.py
     $ echo $__version__
     $ git commit -m"Get ready for release $__version__" .
 
@@ -29,14 +29,6 @@ Look at https://pypi.org/project/trepanxpy/ and check over documentation.
 # Make sure pyenv is running and check versions
 
     $ admin-tools/check-newest-versions.sh
-
-# Python 3.11
-
-    $ ./admin-tools/merge-for-3.11.sh
-    $ git commit && git commit .
-    $ make check
-    $ ./admin-tools/check-3.11-versions.sh
-    $ git push origin HEAD
 
 # Python 3.6 to 3.10
 
@@ -72,7 +64,7 @@ Todo: turn this into a script in `admin-tools`
 	$ pip uninstall trepanxpy
 	$ popd
 
-# Make packages and install locally
+# Make packages and install locallyp
 
     $ ./admin-tools/make-dist-3.0-3.2.sh
     $ (cd dist && pip install *tarball* )
