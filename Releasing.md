@@ -52,46 +52,56 @@ $ git push origin HEAD
 
 # Python 3.3 to 3.5
 
-    $ ./admin-tools/merge-for-3.3.sh
-    $ make check
-    $ ./admin-tools/check-3.3-3.5-versions.sh
-    $ git push origin HEAD
+```console
+$ ./admin-tools/merge-for-3.3.sh
+$ make check
+$ ./admin-tools/check-3.3-3.5-versions.sh
+$ git push origin HEAD
+```
 
 # Python 3.0 to 3.2
 
-    $ ./admin-tools/merge-for-3.0.sh
-    $ make check
-    $ admin-tools/check-3.0-3.2-versions.sh
-    $ git push origin HEAD
+```console
+$ ./admin-tools/merge-for-3.0.sh
+$ make check
+$ admin-tools/check-3.0-3.2-versions.sh
+$ git push origin HEAD
+```
 
 # Check package from GitHub
 
 Todo: turn this into a script in `admin-tools`
 
-	$ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
-	$ pyenv local 3.12.6  # or some other non-current version
-	$ pip install -e git+https://github.com/rocky/python3-trepan.git#egg=trepanxpy
-	$ trepanxpy --version
-	$ trepanxpy trepanxpy
-	$ pip uninstall trepanxpy
-	$ popd
+```console
+$ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
+$ pyenv local 3.12.6  # or some other non-current version
+$ pip install -e git+https://github.com/rocky/python3-trepan.git#egg=trepanxpy
+$ trepanxpy --version
+$ trepanxpy trepanxpy
+$ pip uninstall trepanxpy
+$ popd
+```
 
-# Make packages and install locallyp
+# Make packages and install locally
 
-    $ ./admin-tools/make-dist-3.0-3.2.sh
-    $ (cd dist && pip install *tarball* )
-    $ ./admin-tools/make-dist-3.3-3.5.sh
-    $ (cd dist && pip install *tarball* )
-    $ ./admin-tools/make-dist-3.6-3.10.sh
-    $ (cd dist && pip install *tarball* )
-    $ ./admin-tools/make-dist-3.11.sh
-    $ (cd dist && pip install *tarball* )
-    $ ./admin-tools/make-dist-newest.sh
-    $ (cd dist && pip install *tarball* )
+```console
+$ ./admin-tools/make-dist-3.0-3.2.sh
+$ (cd dist && pip install *tarball* )
+$ ./admin-tools/make-dist-3.3-3.5.sh
+$ (cd dist && pip install *tarball* )
+$ ./admin-tools/make-dist-3.6-3.10.sh
+$ (cd dist && pip install *tarball* )
+$ ./admin-tools/make-dist-3.11.sh
+$ (cd dist && pip install *tarball* )
+$ ./admin-tools/make-dist-newest.sh
+$ (cd dist && pip install *tarball* )
+```
 
 # Check packages
 
-	$ twine check dist/trepanxpy-$__version__*
+```console
+$ twine check dist/trepanxpy-$__version__*
+```
 
 # Release on GitHub
 
@@ -101,32 +111,39 @@ Set the version, copy the `NEWS.md` item, and upload the binaries.
 
 # Pull tag:
 
-    $ git pull --tags
-
+```console
+$ git pull --tags
+```
 
 Now check the *tagged* release. (Checking the untagged release was previously done.)
 
 Todo: turn this into a script in `admin-tools`
 
-	$ git pull # to pull down the new tag
-	$ pushd /tmp/gittest
-	$ pip install -e git+https://github.com/rocky/python3-trepan.git@${__version__}#egg=trepanxpy
-	$ trepanxpy --version
-	$ trepanxpy trepanxpy
-	$ pip uninstall trepanxpy
-	$ popd
+```console
+$ git pull # to pull down the new tag
+$ pushd /tmp/gittest
+$ pip install -e git+https://github.com/rocky/python3-trepan.git@${__version__}#egg=trepanxpy
+$ trepanxpy --version
+$ trepanxpy trepanxpy
+$ pip uninstall trepanxpy
+$ popd
+```
 
 # Get on PyPI
 
-	$ twine upload dist/trepanxpy-${__version__}*.{whl,gz}
+```console
+$ twine upload dist/trepanxpy-${__version__}*.{whl,gz}
+```
 
 Check on https://pypi.org/project/trepanxpy/
 
 # Move dist files to the``uploaded`` directory
 
-    $ mkdir dist/uploaded/$__version__/
-	$ mv -v dist/trepanxpy-${__version__}* dist/uploaded/$__version__/
+```console
+$ mkdir dist/uploaded/$__version__/
+$ mv -v dist/trepanxpy-${__version__}* dist/uploaded/$__version__/
+```
 
 # Bump version to dev
 
-In `trepan/version.py`, bump the number and add `.dev0`.
+In `trepanxpy/version.py`, bump the number and add `.dev0`.
