@@ -1,6 +1,6 @@
 # Look at the PyPI page for errors in documentation
 
-Look at https://pypi.org/project/trepanxpy/ and check over documentation.
+Look at https://pypi.org/project/trepanxpy/ and check over the documentation.
 
 # Get the latest sources:
 
